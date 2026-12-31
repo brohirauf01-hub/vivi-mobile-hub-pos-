@@ -4,346 +4,668 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a30">
-<title>VIVI's Mobile Hub | POS & Mobile Store</title>
+<meta name="theme-color" content="#17153f">
+<title>VIVI's Mobile Hub | Premium POS System</title>
+
 <style>
-:root{--nav:#14213d;--blue:#2855d9;--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#6b7280;--line:#e5eaf2;--green:#16845b;--red:#c24141}
+:root {
+  --nav:#17153f;
+  --blue:#5146e5;
+  --bg:#f4f3ff;
+  --card:#fff;
+  --ink:#202044;
+  --muted:#777894;
+  --line:#e9e7f5;
+  --green:#079669;
+  --red:#e34d70;
+  --purple:#9333ea;
+  --cyan:#06b6d4;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}
-header{background:#101a30;color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{font-size:20px;margin:0 0 4px}
-header small{color:#c1cce0}
-.demo{background:#f6c453;color:#382800;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:bold}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-nav{width:220px;flex-shrink:0;background:var(--nav);padding:12px 10px}
-nav button{display:block;width:100%;padding:11px;margin:4px 0;border:0;border-radius:8px;text-align:left;background:transparent;color:#dce5f7;cursor:pointer;font-size:14px}
-nav button.active,nav button:hover{background:#30466e;color:white}
-main{width:100%;max-width:1500px;margin:auto;padding:20px}
-.page{display:none}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#f4f3ff,#edf7ff);
+  color:var(--ink);
+  font:14px Arial,sans-serif;
+}
+
+header{
+  background:linear-gradient(115deg,#17153f,#4338ca,#087eaa);
+  color:white;
+  padding:20px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:0 5px 25px #24206a30;
+}
+
+header h1{font-size:24px;margin:0 0 6px}
+header small{color:#d8e4ff}
+
+.demo{
+  background:linear-gradient(120deg,#facc15,#fb923c);
+  color:#442b00;
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.layout{display:flex;min-height:calc(100vh - 75px)}
+
+nav{
+  width:245px;
+  flex-shrink:0;
+  background:linear-gradient(180deg,#17153f,#25205e);
+  padding:17px 12px;
+}
+
+nav button{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:6px 0;
+  border:0;
+  border-radius:11px;
+  text-align:left;
+  background:transparent;
+  color:#dce5ff;
+  cursor:pointer;
+  font-size:14px;
+  transition:.2s;
+}
+
+nav button.active,
+nav button:hover{
+  background:linear-gradient(110deg,#6255f5,#a044e8);
+  color:white;
+  box-shadow:0 5px 16px #7660f655;
+  transform:translateX(3px);
+}
+
+main{
+  width:100%;
+  max-width:1600px;
+  margin:auto;
+  padding:25px;
+  min-width:0;
+}
+
+.page{display:none;animation:appear .25s ease}
 .page.active{display:block}
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-h2{font-size:23px;margin:0 0 5px}
-h3{margin:0 0 13px}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+h2{font-size:27px;margin:0 0 6px;color:#29235f}
+h3{margin:0 0 14px;color:#302b68}
 .muted{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;box-shadow:0 3px 12px #17203308}
-.stat span{color:var(--muted)}
-.stat b{display:block;font-size:22px;margin-top:8px}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
-.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:bold;cursor:pointer}
-.btn.secondary{background:#eaf0ff;color:#2349b8}
-.btn.danger{background:#feecec;color:#a52e2e}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-input,select,textarea{border:1px solid #d6deeb;border-radius:8px;padding:10px;background:white;color:var(--ink);min-width:0;font:inherit}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:19px;
+  box-shadow:0 7px 25px #352b8010;
+  transition:.2s;
+}
+
+.card:hover{
+  box-shadow:0 12px 30px #352b8020;
+  transform:translateY(-2px);
+}
+
+.stat{position:relative;overflow:hidden}
+.stat:nth-child(1){border-top:4px solid #6255f5}
+.stat:nth-child(2){border-top:4px solid #06b6d4}
+.stat:nth-child(3){border-top:4px solid #10b981}
+.stat:nth-child(4){border-top:4px solid #f59e0b}
+.stat span{color:var(--muted);font-weight:600}
+.stat b{display:block;font-size:25px;margin-top:12px;color:#302b68}
+
+.grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:17px;
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  background:linear-gradient(110deg,#5146e5,#9333ea);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  filter:brightness(1.08);
+  transform:translateY(-2px);
+  box-shadow:0 5px 14px #5146f544;
+}
+
+.btn.secondary{background:#eeecff;color:#5146c9}
+.btn.danger{background:#fff0f2;color:#d52f50}
+
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+
+input,select,textarea{
+  border:1px solid #dedcf0;
+  border-radius:10px;
+  padding:12px;
+  background:#fff;
+  color:var(--ink);
+  min-width:0;
+  font:inherit;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:#7164ed;
+  box-shadow:0 0 0 3px #7164ed18;
+}
+
 input{flex:1}
-textarea{width:100%;min-height:90px;resize:vertical}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+textarea{width:100%;min-height:100px;resize:vertical}
+
+.form{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin:14px 0;
+}
+
 .form input,.form select{width:100%}
 table{width:100%;border-collapse:collapse}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}
-th{color:var(--muted);font-weight:600}
-.tablewrap{overflow:auto}
-.tag{display:inline-block;background:#e9f7ef;color:#14784e;border-radius:18px;padding:4px 8px;font-size:11px}
-.low{color:#ad6a00}
-.row{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:8px 0}
-.total{font-size:25px;font-weight:bold;margin:9px 0}
-.empty{padding:18px;text-align:center;color:var(--muted)}
-.note{font-size:12px;line-height:1.5;color:var(--muted);margin-top:14px}
-.receipt{background:white;border:1px dashed #9aa8bd;border-radius:8px;padding:14px;margin-top:12px}
+
+th,td{
+  padding:13px 10px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  font-size:13px;
+  vertical-align:top;
+}
+
+th{color:#625c91;font-weight:700;background:#f7f6ff}
+.tablewrap{overflow:auto;border-radius:10px}
+
+.tag{
+  display:inline-block;
+  background:#e5faf2;
+  color:#087c58;
+  border-radius:20px;
+  padding:7px 12px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.low{color:#d97706;font-weight:bold}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  padding:11px 0;
+  border-bottom:1px solid #f0eff8;
+}
+
+.total{font-size:27px;font-weight:bold;margin:12px 0;color:#5146e5}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:15px}
+
+.receipt{
+  background:white;
+  border:1px dashed #a9a2d0;
+  border-radius:12px;
+  padding:17px;
+  margin-top:14px;
+}
+
 .receipt h3{text-align:center}
 .hidden{display:none!important}
-.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.product-card{overflow:hidden}
-.product-card img{width:100%;height:155px;object-fit:contain;background:#f7f9fc;border-radius:8px}
-.product-card h3{margin:10px 0 5px}
-.price{font-size:19px;font-weight:bold;color:#1e48bb}
-.message{border:1px solid var(--line);border-radius:9px;padding:12px;margin:9px 0}
-.message p{margin:7px 0;white-space:pre-wrap}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.product-card{overflow:hidden;border-radius:16px}
+
+.product-card img{
+  width:100%;
+  height:175px;
+  object-fit:contain;
+  background:linear-gradient(135deg,#f4f3ff,#edfaff);
+  border-radius:11px;
+}
+
+.product-card h3{margin:12px 0 6px}
+.price{font-size:21px;font-weight:800;color:#5146e5}
+
+.message{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  margin:10px 0;
+  background:#fbfaff;
+}
+
+.message p{margin:8px 0;white-space:pre-wrap}
 .small{font-size:12px}
-.public-head{background:#fff;border:1px solid var(--line);padding:13px;border-radius:10px;margin-bottom:14px}
+
+.public-head{
+  background:linear-gradient(120deg,#fff,#f4f2ff);
+  border:1px solid var(--line);
+  padding:17px;
+  border-radius:15px;
+  margin-bottom:17px;
+}
+
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 @media(max-width:850px){
-.layout{display:block}
-nav{width:100%;display:flex;overflow:auto;padding:8px}
-nav button{display:inline-block;width:auto;min-width:max-content;margin:0 3px}
-main{padding:12px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.grid{grid-template-columns:1fr}
-.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .layout{display:block}
+  nav{
+    width:100%;
+    display:flex;
+    overflow-x:auto;
+    padding:9px;
+    gap:5px;
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  nav button{
+    display:inline-block;
+    width:auto;
+    min-width:max-content;
+    margin:0;
+    padding:11px 13px;
+  }
+  nav button.active,nav button:hover{transform:none}
+  main{padding:15px}
 }
+
 @media(max-width:480px){
-.form{grid-template-columns:1fr}
-.product-grid{grid-template-columns:1fr 1fr}
-.stat b{font-size:18px}
-th,td{font-size:12px;padding:8px 5px}
+  header{padding:16px}
+  header h1{font-size:21px}
+  .form{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-card img{height:125px}
+  .card{padding:14px;border-radius:13px}
+  h2{font-size:23px}
+  .stat b{font-size:19px}
+  th,td{font-size:12px;padding:9px 6px}
+  .btn{padding:10px 12px}
 }
+
 @media print{
-header,nav,.no-print,.head .btn{display:none!important}
-body{background:#fff}
-.layout,main{display:block;padding:0;margin:0}
-.page{display:none!important}
-#billing{display:block!important}
-.receipt{display:block!important;border:0}
+  header,nav,.no-print,.head .btn{display:none!important}
+  body{background:#fff}
+  .layout,main{display:block;padding:0;margin:0}
+  .page{display:none!important}
+  #billing{display:block!important}
+  .receipt{display:block!important;border:0}
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<div>
-<h1>VIVI's Mobile Hub</h1>
-<small>POS · Mobile Store · Billing · Inventory</small>
-</div>
-<span class="demo">DEMO VERSION · LOCAL DATA</span>
+  <div>
+    <h1>VIVI's Mobile Hub</h1>
+    <small>Premium POS · Mobile Store · Billing · Inventory</small>
+  </div>
+  <span class="demo">DEMO VERSION · LOCAL DATA</span>
 </header>
+
 <div class="layout">
+
 <nav>
-<button class="active" data-page="dashboard">▦ Dashboard</button>
-<button data-page="shop">▣ Customer Shop</button>
-<button data-page="billing">＋ Billing / New Sale</button>
-<button data-page="products">▤ Products & Stock</button>
-<button data-page="imei">▥ IMEI Tracking</button>
-<button data-page="customers">♙ Customers</button>
-<button data-page="messages">✉ Customer Messages</button>
-<button data-page="sales">▤ Sales History</button>
-<button data-page="reports">◷ Reports</button>
+  <button class="active" data-page="dashboard">▦ Dashboard</button>
+  <button data-page="shop">▣ Customer Shop</button>
+  <button data-page="billing">＋ Billing / New Sale</button>
+  <button data-page="products">▤ Products & Stock</button>
+  <button data-page="imei">▥ IMEI Tracking</button>
+  <button data-page="customers">♙ Customers</button>
+  <button data-page="messages">✉ Customer Messages</button>
+  <button data-page="sales">▤ Sales History</button>
+  <button data-page="reports">◷ Reports</button>
 </nav>
+
 <main>
+
 <section id="dashboard" class="page active">
-<div class="head">
-<div><h2>Dashboard</h2><div class="muted">Shop overview and daily activity</div></div>
-<span class="tag">Demo dashboard</span>
-</div>
-<div class="stats">
-<div class="card stat"><span>Total Sales</span><b id="dashSales">Rs. 0</b></div>
-<div class="card stat"><span>Products</span><b id="dashProducts">0</b></div>
-<div class="card stat"><span>Units in Stock</span><b id="dashStock">0</b></div>
-<div class="card stat"><span>Total Bills</span><b id="dashBills">0</b></div>
-</div>
-<div class="grid">
-<div class="card"><h3>Recent Sales</h3><div id="dashRecent" class="empty">No sales yet.</div></div>
-<div class="card"><h3>Low Stock Alerts</h3><div id="dashLow" class="empty">No alerts.</div></div>
-</div>
-<p class="note">Demo: data is saved only in this browser/device. It is not yet connected to a secure online database or shared between devices.</p>
+  <div class="head">
+    <div>
+      <h2>Dashboard</h2>
+      <div class="muted">Shop overview and daily activity</div>
+    </div>
+    <span class="tag">Demo Dashboard</span>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><span>Total Sales</span><b id="dashSales">Rs. 0</b></div>
+    <div class="card stat"><span>Products</span><b id="dashProducts">0</b></div>
+    <div class="card stat"><span>Units in Stock</span><b id="dashStock">0</b></div>
+    <div class="card stat"><span>Total Bills</span><b id="dashBills">0</b></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Recent Sales</h3>
+      <div id="dashRecent" class="empty">No sales yet.</div>
+    </div>
+    <div class="card">
+      <h3>Low Stock Alerts</h3>
+      <div id="dashLow" class="empty">No alerts.</div>
+    </div>
+  </div>
+
+  <p class="note">
+    Demo: data is saved only in this browser/device. It is not yet connected to a secure online database or shared between devices.
+  </p>
 </section>
 
 <section id="shop" class="page">
-<div class="head">
-<div><h2>Customer Shop</h2><div class="muted">Public-facing mobile catalogue preview</div></div>
-</div>
-<div class="public-head">
-<b>Welcome to VIVI's Mobile Hub</b>
-<p class="muted small">Browse available mobiles and send a message to the shop.</p>
-<input id="shopSearch" placeholder="Search mobiles..." oninput="renderShop()">
-</div>
-<div id="shopProducts" class="product-grid"></div>
-<div class="card" style="margin-top:16px">
-<h3>Contact the Shop</h3>
-<p class="muted small">Customer can enter their details and message here.</p>
-<div class="form">
-<input id="msgName" placeholder="Your name">
-<input id="msgPhone" placeholder="Your mobile number">
-</div>
-<textarea id="msgText" placeholder="Write your message..."></textarea>
-<div class="toolbar"><button class="btn" onclick="sendMessage()">Send Message</button></div>
-<p class="note">Demo only: this message is saved in this browser. It will not reach the shop owner's phone or another device until an online database/backend is connected.</p>
-</div>
+  <div class="head">
+    <div>
+      <h2>Customer Shop</h2>
+      <div class="muted">Public-facing mobile catalogue preview</div>
+    </div>
+  </div>
+
+  <div class="public-head">
+    <b>Welcome to VIVI's Mobile Hub</b>
+    <p class="muted small">Browse available mobiles and send a message to the shop.</p>
+    <input id="shopSearch" placeholder="Search mobiles..." oninput="renderShop()">
+  </div>
+
+  <div id="shopProducts" class="product-grid"></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Contact the Shop</h3>
+    <p class="muted small">Customer can enter their details and message here.</p>
+    <div class="form">
+      <input id="msgName" placeholder="Your name">
+      <input id="msgPhone" placeholder="Your mobile number">
+    </div>
+    <textarea id="msgText" placeholder="Write your message..."></textarea>
+    <div class="toolbar">
+      <button class="btn" onclick="sendMessage()">Send Message</button>
+    </div>
+    <p class="note">
+      Demo only: this message is saved in this browser. It will not reach the shop owner's phone or another device until an online database/backend is connected.
+    </p>
+  </div>
 </section>
 <section id="billing" class="page">
-<div class="head">
-<div><h2>Billing / New Sale</h2><div class="muted">Create a customer bill</div></div>
-<button class="btn secondary" onclick="window.print()">Print Bill</button>
-</div>
-<div class="grid">
-<div class="card">
-<h3>Add Products to Bill</h3>
-<div class="toolbar">
-<input id="billSearch" placeholder="Search product..." oninput="renderBillProducts()">
-</div>
-<div id="billProducts"></div>
-</div>
-<div class="card">
-<h3>Current Bill</h3>
-<div class="form">
-<input id="billCustomer" placeholder="Customer name">
-<input id="billPhone" placeholder="Customer phone">
-</div>
-<div id="cartItems" class="empty">No products added.</div>
-<div class="row"><span>Subtotal</span><b id="billSubtotal">Rs. 0</b></div>
-<div class="row"><span>Discount (Rs.)</span><input id="billDiscount" type="number" min="0" value="0" oninput="renderCart()"></div>
-<div class="row"><span>Total</span><b id="billTotal">Rs. 0</b></div>
-<div class="toolbar">
-<button class="btn" onclick="completeSale()">Complete Sale</button>
-<button class="btn danger" onclick="clearCart()">Clear Bill</button>
-</div>
-<div id="receipt" class="receipt hidden"></div>
-</div>
-</div>
+  <div class="section-heading">
+    <div>
+      <h2>Billing & New Sale</h2>
+      <p>Create customer bills and complete sales.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Search Products</h3>
+    <input id="billSearch" type="search" placeholder="Search mobile by name, brand or IMEI..." oninput="renderBillProducts()">
+    <div id="billProducts" class="product-grid"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Customer Details</h3>
+    <div class="form-grid">
+      <div>
+        <label>Customer Name</label>
+        <input id="billCustomer" placeholder="Enter customer name">
+      </div>
+      <div>
+        <label>Phone Number</label>
+        <input id="billPhone" placeholder="03XXXXXXXXX">
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Shopping Cart</h3>
+    <div id="cartItems"></div>
+    <div class="form-grid">
+      <div>
+        <label>Discount (Rs)</label>
+        <input id="billDiscount" type="number" min="0" value="0" oninput="renderCart()">
+      </div>
+    </div>
+    <div class="total-row">
+      <span>Subtotal</span>
+      <strong id="billSubtotal">Rs 0</strong>
+    </div>
+    <div class="total-row grand-total">
+      <span>Grand Total</span>
+      <strong id="billTotal">Rs 0</strong>
+    </div>
+    <button class="btn primary" onclick="completeSale()">Complete Sale & Print Receipt</button>
+    <button class="btn secondary" onclick="clearCart()">Clear Cart</button>
+    <div id="receipt"></div>
+  </div>
 </section>
 
 <section id="products" class="page">
-<div class="head">
-<div><h2>Products & Stock</h2><div class="muted">Manage mobile phones and shop inventory</div></div>
-</div>
-<div class="card">
-<h3>Add New Product</h3>
-<div class="form">
-<input id="pName" placeholder="Product name / Model">
-<input id="pBrand" placeholder="Brand">
-<input id="pRam" placeholder="RAM (e.g. 8GB)">
-<input id="pStorage" placeholder="Storage (e.g. 128GB)">
-<input id="pColor" placeholder="Color">
-<input id="pImei" placeholder="IMEI (optional)">
-<input id="pBuy" type="number" min="0" placeholder="Purchase price (Rs.)">
-<input id="pSell" type="number" min="0" placeholder="Selling price (Rs.)">
-<input id="pStock" type="number" min="0" placeholder="Stock quantity">
-<input id="pImage" placeholder="Product image URL (optional)">
-</div>
-<button class="btn" onclick="addProduct()">Add Product</button>
-</div>
-<div class="card" style="margin-top:14px">
-<div class="head">
-<h3>Product Inventory</h3>
-<input id="productSearch" placeholder="Search products..." oninput="renderProducts()">
-</div>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Product</th>
-<th>Brand / Model</th>
-<th>RAM / Storage</th>
-<th>Color</th>
-<th>Buy Price</th>
-<th>Sell Price</th>
-<th>Stock</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody id="productRows"></tbody>
-</table>
-</div>
-</div>
+  <div class="section-heading">
+    <div>
+      <h2>Products & Stock</h2>
+      <p>Add and manage your mobile shop inventory.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Add New Product</h3>
+    <div class="form-grid">
+      <div><label>Mobile Name</label><input id="pName" placeholder="e.g. iPhone 15 Pro"></div>
+      <div><label>Brand</label><input id="pBrand" placeholder="Apple, Samsung, Vivo..."></div>
+      <div><label>RAM</label><input id="pRam" placeholder="8GB"></div>
+      <div><label>Storage</label><input id="pStorage" placeholder="256GB"></div>
+      <div><label>Color</label><input id="pColor" placeholder="Black"></div>
+      <div><label>IMEI Number</label><input id="pImei" placeholder="Enter IMEI"></div>
+      <div><label>Purchase Price</label><input id="pBuy" type="number" min="0" placeholder="0"></div>
+      <div><label>Sale Price</label><input id="pSell" type="number" min="0" placeholder="0"></div>
+      <div><label>Stock Quantity</label><input id="pStock" type="number" min="0" placeholder="1"></div>
+      <div><label>Product Image URL</label><input id="pImage" placeholder="Paste image URL"></div>
+    </div>
+    <button class="btn primary" onclick="addProduct()">Add Product</button>
+  </div>
+
+  <div class="panel">
+    <h3>All Products</h3>
+    <input id="productSearch" type="search" placeholder="Search products..." oninput="renderProducts()">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Brand</th>
+            <th>IMEI</th>
+            <th>Buy Price</th>
+            <th>Sale Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <section id="imei" class="page">
-<div class="head">
-<div><h2>IMEI Tracking</h2><div class="muted">Track mobile phone IMEI numbers</div></div>
-</div>
-<div class="card">
-<h3>Add IMEI Record</h3>
-<div class="form">
-<input id="imeiNumber" placeholder="IMEI number">
-<input id="imeiModel" placeholder="Mobile model">
-<input id="imeiCustomer" placeholder="Customer name">
-<input id="imeiPhone" placeholder="Customer phone">
-<select id="imeiStatus">
-<option value="Available">Available</option>
-<option value="Sold">Sold</option>
-</select>
-</div>
-<button class="btn" onclick="addImei()">Save IMEI</button>
-</div>
-<div class="card" style="margin-top:14px">
-<h3>IMEI Records</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>IMEI</th>
-<th>Mobile</th>
-<th>Customer</th>
-<th>Phone</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="imeiRows"></tbody>
-</table>
-</div>
-</div>
+  <div class="section-heading">
+    <div>
+      <h2>IMEI Tracking</h2>
+      <p>Keep records of mobile IMEI numbers.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Add IMEI Record</h3>
+    <div class="form-grid">
+      <div><label>IMEI Number</label><input id="imeiNumber" placeholder="Enter IMEI"></div>
+      <div><label>Mobile Model</label><input id="imeiModel" placeholder="Mobile model"></div>
+      <div><label>Customer Name</label><input id="imeiCustomer" placeholder="Customer name"></div>
+      <div><label>Customer Phone</label><input id="imeiPhone" placeholder="Phone number"></div>
+      <div>
+        <label>Status</label>
+        <select id="imeiStatus">
+          <option value="Available">Available</option>
+          <option value="Sold">Sold</option>
+          <option value="Reserved">Reserved</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn primary" onclick="addImei()">Save IMEI</button>
+  </div>
+
+  <div class="panel">
+    <h3>IMEI Records</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>IMEI</th>
+            <th>Model</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="imeiRows"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <section id="customers" class="page">
-<div class="head">
-<div><h2>Customers</h2><div class="muted">Customer details and purchase records</div></div>
-</div>
-<div class="card">
-<h3>Add Customer</h3>
-<div class="form">
-<input id="customerName" placeholder="Customer name">
-<input id="customerPhone" placeholder="Phone number">
-</div>
-<button class="btn" onclick="addCustomer()">Add Customer</button>
-</div>
-<div class="card" style="margin-top:14px">
-<h3>Customer List</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Phone</th>
-<th>Total Purchases</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="customerRows"></tbody>
-</table>
-</div>
-</div>
-</section>
+  <div class="section-heading">
+    <div>
+      <h2>Customers</h2>
+      <p>Manage your customer records.</p>
+    </div>
+  </div>
 
-<section id="messages" class="page">
-<div class="head">
-<div><h2>Customer Messages</h2><div class="muted">Messages received from the customer shop</div></div>
-<button class="btn secondary" onclick="renderMessages()">Refresh</button>
-</div>
-<div class="card">
-<div id="messageList" class="empty">No customer messages yet.</div>
-</div>
-<p class="note">Demo only: messages are stored in this browser/device. Online message delivery requires a connected database and backend.</p>
+  <div class="panel">
+    <h3>Add Customer</h3>
+    <div class="form-grid">
+      <div><label>Customer Name</label><input id="customerName" placeholder="Enter name"></div>
+      <div><label>Phone Number</label><input id="customerPhone" placeholder="03XXXXXXXXX"></div>
+    </div>
+    <button class="btn primary" onclick="addCustomer()">Add Customer</button>
+  </div>
+
+  <div class="panel">
+    <h3>Customer List</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="customerRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section><section id="messages" class="page">
+  <div class="section-heading">
+    <div>
+      <h2>Customer Messages</h2>
+      <p>View messages received from customers.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>All Messages</h3>
+    <div id="messageRows"></div>
+  </div>
 </section>
 
 <section id="sales" class="page">
-<div class="head">
-<div><h2>Sales History</h2><div class="muted">View completed sales and bills</div></div>
-</div>
-<div class="card">
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Bill ID</th>
-<th>Date</th>
-<th>Customer</th>
-<th>Phone</th>
-<th>Items</th>
-<th>Total</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="salesRows"></tbody>
-</table>
-</div>
-</div>
+  <div class="section-heading">
+    <div>
+      <h2>Sales History</h2>
+      <p>View your previous sales and receipts.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>All Sales</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sale ID</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="salesRows"></tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <section id="reports" class="page">
-<div class="head">
-<div><h2>Reports</h2><div class="muted">Sales and stock summary</div></div>
-</div>
-<div class="stats">
-<div class="card stat"><span>Total Revenue</span><b id="reportRevenue">Rs. 0</b></div>
-<div class="card stat"><span>Total Profit</span><b id="reportProfit">Rs. 0</b></div>
-<div class="card stat"><span>Items Sold</span><b id="reportItems">0</b></div>
-<div class="card stat"><span>Sales Count</span><b id="reportCount">0</b></div>
-</div>
-<div class="card">
-<h3>Sales Report</h3>
-<div id="reportDetails" class="empty">No sales data available.</div>
-</div>
+  <div class="section-heading">
+    <div>
+      <h2>Sales Reports</h2>
+      <p>Check your shop performance and profit.</p>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Total Sales</span><strong id="reportSales">Rs 0</strong></div>
+    <div class="stat-card"><span>Total Profit</span><strong id="reportProfit">Rs 0</strong></div>
+    <div class="stat-card"><span>Products Sold</span><strong id="reportUnits">0</strong></div>
+  </div>
+  <div class="panel">
+    <h3>Sales Summary</h3>
+    <div id="reportSummary"></div>
+  </div>
 </section>
-</main>
-</div>
+
 <script>
 const $ = id => document.getElementById(id);
 
@@ -355,10 +677,6 @@ const getData = (key, fallback = []) => {
   }
 };
 
-const saveData = (key, data) => {
-  localStorage.setItem(key, JSON.stringify(data));
-};
-
 let products = getData("vivi_products_v2");
 let sales = getData("vivi_sales_v2");
 let imeis = getData("vivi_imeis_v2");
@@ -366,17 +684,19 @@ let messages = getData("vivi_messages_v2");
 let customers = getData("vivi_customers_v2");
 let cart = [];
 
-const money = amount =>
-  "Rs. " + Number(amount || 0).toLocaleString("en-PK");
+const money = value => "Rs " + Number(value || 0).toLocaleString("en-PK");
 
-const safe = value =>
-  String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
+const safe = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[char]));
+
+function saveData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
 
 function saveAll() {
   saveData("vivi_products_v2", products);
@@ -391,14 +711,21 @@ function showPage(page) {
     section.classList.toggle("active", section.id === page);
   });
 
-  document.querySelectorAll("nav button").forEach(button => {
+  document.querySelectorAll("[data-page]").forEach(button => {
     button.classList.toggle("active", button.dataset.page === page);
   });
+
+  const heading = document.querySelector(`[data-page="${page}"]`);
+  if ($("pageTitle")) {
+    $("pageTitle").textContent = heading
+      ? heading.textContent.trim()
+      : page.charAt(0).toUpperCase() + page.slice(1);
+  }
 
   refresh();
 }
 
-document.querySelectorAll("nav button").forEach(button => {
+document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
@@ -415,20 +742,16 @@ function refresh() {
   renderReports();
 }
 
-// PRODUCTS
-
 function addProduct() {
   const name = $("pName").value.trim();
   const brand = $("pBrand").value.trim();
-  const buy = Number($("pBuy").value);
   const sell = Number($("pSell").value);
+  const buy = Number($("pBuy").value);
   const stock = Number($("pStock").value);
 
-  if (!name) return alert("Enter product name.");
-  if (!Number.isFinite(buy) || buy < 0 ||
-      !Number.isFinite(sell) || sell < 0 ||
-      !Number.isInteger(stock) || stock < 0) {
-    return alert("Enter valid prices and stock quantity.");
+  if (!name || !sell || stock < 0) {
+    alert("Please enter product name, sale price and stock.");
+    return;
   }
 
   products.push({
@@ -445,13 +768,10 @@ function addProduct() {
     image: $("pImage").value.trim()
   });
 
+  ["pName","pBrand","pRam","pStorage","pColor","pImei","pBuy","pSell","pStock","pImage"]
+    .forEach(id => $(id).value = "");
+
   saveAll();
-
-  [
-    "pName","pBrand","pRam","pStorage","pColor",
-    "pImei","pBuy","pSell","pStock","pImage"
-  ].forEach(id => $(id).value = "");
-
   refresh();
   alert("Product added successfully!");
 }
@@ -459,41 +779,38 @@ function addProduct() {
 function renderProducts() {
   const query = ($("productSearch")?.value || "").toLowerCase();
 
-  const filtered = products.filter(p =>
-    [p.name,p.brand,p.ram,p.storage,p.color]
+  const filtered = products.filter(product =>
+    [product.name, product.brand, product.imei]
       .join(" ").toLowerCase().includes(query)
   );
 
-  $("productRows").innerHTML = filtered.map(p => `
+  $("productRows").innerHTML = filtered.map(product => `
     <tr>
-      <td><b>${safe(p.name)}</b></td>
-      <td>${safe(p.brand)}</td>
-      <td>${safe(p.ram)} / ${safe(p.storage)}</td>
-      <td>${safe(p.color)}</td>
-      <td>${money(p.buy)}</td>
-      <td>${money(p.sell)}</td>
-      <td class="${p.stock <= 2 ? "low" : ""}">${p.stock}</td>
+      <td>${safe(product.name)}</td>
+      <td>${safe(product.brand)}</td>
+      <td>${safe(product.imei)}</td>
+      <td>${money(product.buy)}</td>
+      <td>${money(product.sell)}</td>
+      <td>${Number(product.stock || 0)}</td>
       <td>
-        <button class="btn secondary" onclick="editPrice(${p.id})">Price</button>
-        <button class="btn danger" onclick="deleteProduct(${p.id})">Delete</button>
+        <button class="btn small secondary" onclick="editPrice(${product.id})">Edit Price</button>
+        <button class="btn small danger" onclick="deleteProduct(${product.id})">Delete</button>
       </td>
     </tr>
-  `).join("") || `
-    <tr><td colspan="8" class="empty">No products found.</td></tr>
-  `;
+  `).join("") || `<tr><td colspan="7">No products found.</td></tr>`;
 }
 
 function editPrice(id) {
-  const product = products.find(p => p.id === id);
+  const product = products.find(item => item.id === id);
   if (!product) return;
 
-  const value = prompt("Enter new selling price:", product.sell);
+  const value = prompt("Enter new sale price:", product.sell);
   if (value === null) return;
 
   const price = Number(value);
-
-  if (!Number.isFinite(price) || price < 0) {
-    return alert("Invalid price.");
+  if (!Number.isFinite(price) || price <= 0) {
+    alert("Please enter a valid price.");
+    return;
   }
 
   product.sell = price;
@@ -502,56 +819,46 @@ function editPrice(id) {
 }
 
 function deleteProduct(id) {
-  if (!confirm("Delete this product?")) return;
+  if (!confirm("Are you sure you want to delete this product?")) return;
 
-  products = products.filter(p => p.id !== id);
-  cart = cart.filter(item => item.id !== id);
-
+  products = products.filter(product => product.id !== id);
   saveAll();
   refresh();
 }
 
-// CUSTOMER SHOP
-
 function renderShop() {
+  const container = $("shopProducts");
+  if (!container) return;
+
   const query = ($("shopSearch")?.value || "").toLowerCase();
 
-  const filtered = products.filter(p =>
-    p.stock > 0 &&
-    [p.name,p.brand,p.ram,p.storage,p.color]
+  const filtered = products.filter(product =>
+    [product.name, product.brand, product.ram, product.storage]
       .join(" ").toLowerCase().includes(query)
   );
 
-  $("shopProducts").innerHTML = filtered.map(p => `
-    <div class="card product-card">
-      ${
-        p.image
-        ? `<img src="${safe(p.image)}" alt="${safe(p.name)}"
-             onerror="this.style.display='none'">`
-        : `<div class="empty">Mobile Image</div>`
-      }
-      <h3>${safe(p.brand)} ${safe(p.name)}</h3>
-      <p class="muted small">
-        ${safe(p.ram)} · ${safe(p.storage)} · ${safe(p.color)}
-      </p>
-      <div class="price">${money(p.sell)}</div>
-      <p class="small">Available stock: ${p.stock}</p>
+  container.innerHTML = filtered.map(product => `
+    <div class="product-card">
+      ${product.image ? `<img src="${safe(product.image)}" alt="${safe(product.name)}">` : ""}
+      <h3>${safe(product.name)}</h3>
+      <p>${safe(product.brand)} · ${safe(product.ram)} · ${safe(product.storage)}</p>
+      <strong>${money(product.sell)}</strong>
+      <p>Stock: ${Number(product.stock || 0)}</p>
     </div>
-  `).join("") || `
-    <div class="empty">No mobiles available.</div>
-  `;
+  `).join("") || "<p>No products available.</p>";
 }
 
 function sendMessage() {
-  const name = $("msgName").value.trim();
-  const phone = $("msgPhone").value.trim();
-  const message = $("msgText").value.trim();
+  const name = $("messageName")?.value.trim();
+  const phone = $("messagePhone")?.value.trim();
+  const message = $("messageText")?.value.trim();
 
   if (!name || !phone || !message) {
-    return alert("Please fill all message fields.");
+    alert("Please complete all message fields.");
+    return;
   }
 
-  messages.unshift({
+  messages.push({
     id: Date.now(),
     name,
     phone,
@@ -560,82 +867,75 @@ function sendMessage() {
   });
 
   saveAll();
-
-  $("msgName").value = "";
-  $("msgPhone").value = "";
-  $("msgText").value = "";
-
+  $("messageName").value = "";
+  $("messagePhone").value = "";
+  $("messageText").value = "";
   renderMessages();
-  alert("Message saved in this browser.");
+  alert("Message saved on this device.");
 }
 
 function renderMessages() {
-  if (!$("messageList")) return;
+  const container = $("messageRows");
+  if (!container) return;
 
-  $("messageList").innerHTML = messages.map(m => `
-    <div class="message">
-      <b>${safe(m.name)}</b>
-      <div class="small muted">${safe(m.phone)} · ${safe(m.date)}</div>
-      <p>${safe(m.message)}</p>
-      <button class="btn danger" onclick="deleteMessage(${m.id})">
-        Delete
-      </button>
+  container.innerHTML = messages.map(message => `
+    <div class="message-card">
+      <h3>${safe(message.name)}</h3>
+      <p>${safe(message.phone)}</p>
+      <p>${safe(message.message)}</p>
+      <small>${safe(message.date)}</small>
+      <button class="btn small danger" onclick="deleteMessage(${message.id})">Delete</button>
     </div>
-  `).join("") || "No customer messages yet.";
+  `).join("") || "<p>No messages yet.</p>";
 }
 
 function deleteMessage(id) {
-  if (!confirm("Delete this message?")) return;
-
-  messages = messages.filter(m => m.id !== id);
+  messages = messages.filter(message => message.id !== id);
   saveAll();
   renderMessages();
-}
-
-// BILLING
-
-function renderBillProducts() {
+}function renderBillProducts() {
   const query = ($("billSearch")?.value || "").toLowerCase();
 
-  const filtered = products.filter(p =>
-    p.stock > 0 &&
-    [p.name,p.brand].join(" ").toLowerCase().includes(query)
+  const filtered = products.filter(product =>
+    [product.name, product.brand, product.imei]
+      .join(" ").toLowerCase().includes(query)
   );
 
-  $("billProducts").innerHTML = filtered.map(p => `
-    <div class="row">
-      <div>
-        <b>${safe(p.brand)} ${safe(p.name)}</b>
-        <div class="small muted">
-          ${money(p.sell)} · Stock ${p.stock}
-        </div>
-      </div>
-      <button class="btn secondary" onclick="addToCart(${p.id})">
-        Add
+  $("billProducts").innerHTML = filtered.map(product => `
+    <div class="product-card">
+      <h3>${safe(product.name)}</h3>
+      <p>${safe(product.brand)}</p>
+      <strong>${money(product.sell)}</strong>
+      <p>Stock: ${Number(product.stock || 0)}</p>
+      <button class="btn primary small"
+        onclick="addToCart(${product.id})"
+        ${Number(product.stock || 0) <= 0 ? "disabled" : ""}>
+        Add to Cart
       </button>
     </div>
-  `).join("") || `<div class="empty">No products in stock.</div>`;
+  `).join("") || "<p>No products found.</p>";
 }
 
 function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  if (!product || product.stock <= 0) {
-    return alert("Product out of stock.");
+  const product = products.find(item => item.id === id);
+  if (!product || Number(product.stock || 0) <= 0) {
+    alert("Product is out of stock.");
+    return;
   }
 
   const existing = cart.find(item => item.id === id);
-
   if (existing) {
-    if (existing.qty >= product.stock) {
-      return alert("Not enough stock.");
+    if (existing.qty >= Number(product.stock)) {
+      alert("Not enough stock available.");
+      return;
     }
     existing.qty++;
   } else {
     cart.push({
       id: product.id,
       name: product.name,
-      price: product.sell,
-      buy: product.buy,
+      price: Number(product.sell),
+      buy: Number(product.buy || 0),
       qty: 1
     });
   }
@@ -644,19 +944,18 @@ function addToCart(id) {
 }
 
 function changeQty(id, amount) {
-  const item = cart.find(i => i.id === id);
-  const product = products.find(p => p.id === id);
-
+  const item = cart.find(item => item.id === id);
+  const product = products.find(product => product.id === id);
   if (!item || !product) return;
 
-  const newQty = item.qty + amount;
+  const next = item.qty + amount;
 
-  if (newQty <= 0) {
-    cart = cart.filter(i => i.id !== id);
-  } else if (newQty <= product.stock) {
-    item.qty = newQty;
+  if (next <= 0) {
+    cart = cart.filter(item => item.id !== id);
+  } else if (next <= Number(product.stock)) {
+    item.qty = next;
   } else {
-    alert("Not enough stock.");
+    alert("Not enough stock available.");
   }
 
   renderCart();
@@ -666,328 +965,255 @@ function renderCart() {
   if (!$("cartItems")) return;
 
   $("cartItems").innerHTML = cart.map(item => `
-    <div class="row">
+    <div class="cart-row">
       <div>
-        <b>${safe(item.name)}</b>
-        <div class="small">${money(item.price)} × ${item.qty}</div>
+        <strong>${safe(item.name)}</strong>
+        <p>${money(item.price)} × ${item.qty}</p>
       </div>
-      <div>
-        <button class="btn secondary"
-          onclick="changeQty(${item.id},-1)">−</button>
-        <button class="btn secondary"
-          onclick="changeQty(${item.id},1)">+</button>
+      <div class="cart-actions">
+        <button class="btn small secondary" onclick="changeQty(${item.id},-1)">−</button>
+        <strong>${item.qty}</strong>
+        <button class="btn small secondary" onclick="changeQty(${item.id},1)">+</button>
       </div>
     </div>
-  `).join("") || "No products added.";
+  `).join("") || "<p>Your cart is empty.</p>";
 
-  const subtotal = cart.reduce(
-    (sum,item) => sum + item.price * item.qty, 0
-  );
-
-  const discount = Math.max(
-    0, Number($("billDiscount").value) || 0
-  );
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const discount = Math.max(0, Number($("billDiscount")?.value || 0));
+  const total = Math.max(0, subtotal - discount);
 
   $("billSubtotal").textContent = money(subtotal);
-  $("billTotal").textContent = money(Math.max(0,subtotal-discount));
+  $("billTotal").textContent = money(total);
 }
 
 function clearCart() {
   cart = [];
-  $("billDiscount").value = 0;
-  $("receipt").classList.add("hidden");
   renderCart();
 }
 
 function completeSale() {
-  if (!cart.length) return alert("Add products first.");
+  if (!cart.length) {
+    alert("Please add products to cart first.");
+    return;
+  }
 
-  const customer = $("billCustomer").value.trim() || "Walk-in Customer";
-  const phone = $("billPhone").value.trim();
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const discount = Math.max(0, Number($("billDiscount").value || 0));
+
+  if (discount > subtotal) {
+    alert("Discount cannot be greater than subtotal.");
+    return;
+  }
 
   for (const item of cart) {
-    const product = products.find(p => p.id === item.id);
-
-    if (!product || product.stock < item.qty) {
-      return alert("Stock changed. Please check your products.");
+    const product = products.find(product => product.id === item.id);
+    if (!product || Number(product.stock || 0) < item.qty) {
+      alert("Stock changed. Please check your cart.");
+      refresh();
+      return;
     }
   }
 
-  const subtotal = cart.reduce(
-    (sum,item) => sum + item.price * item.qty, 0
-  );
-
-  const discount = Math.max(
-    0, Number($("billDiscount").value) || 0
-  );
-
-  if (discount > subtotal) {
-    return alert("Discount cannot be greater than subtotal.");
-  }
-
   const total = subtotal - discount;
-
   const sale = {
     id: Date.now(),
+    customer: $("billCustomer").value.trim() || "Walk-in Customer",
+    phone: $("billPhone").value.trim(),
     date: new Date().toLocaleString(),
-    customer,
-    phone,
-    items: cart.map(item => ({...item})),
+    items: cart.map(item => ({ ...item })),
     subtotal,
     discount,
     total,
-    profit: cart.reduce(
-      (sum,item) => sum + (item.price-item.buy)*item.qty, 0
+    profit: cart.reduce((sum, item) =>
+      sum + (item.price - item.buy) * item.qty, 0
     ) - discount
   };
 
   cart.forEach(item => {
-    const product = products.find(p => p.id === item.id);
+    const product = products.find(product => product.id === item.id);
     product.stock -= item.qty;
   });
 
-  sales.unshift(sale);
+  sales.push(sale);
 
-  const existingCustomer = customers.find(c => c.phone === phone && phone);
-
-  if (existingCustomer) {
-    existingCustomer.purchases += total;
-  } else {
+  if (sale.phone && !customers.some(customer => customer.phone === sale.phone)) {
     customers.push({
-      id: Date.now(),
-      name: customer,
-      phone,
-      purchases: total
+      id: Date.now() + 1,
+      name: sale.customer,
+      phone: sale.phone
     });
   }
 
   saveAll();
-
-  $("receipt").innerHTML = `
-    <h3>VIVI's Mobile Hub</h3>
-    <p>Bill: ${sale.id}</p>
-    <p>Date: ${safe(sale.date)}</p>
-    <p>Customer: ${safe(customer)}</p>
-    <p>Phone: ${safe(phone)}</p>
-    <hr>
-    ${sale.items.map(item => `
-      <div class="row">
-        <span>${safe(item.name)} × ${item.qty}</span>
-        <b>${money(item.price*item.qty)}</b>
-      </div>
-    `).join("")}
-    <hr>
-    <div class="row"><span>Subtotal</span><b>${money(subtotal)}</b></div>
-    <div class="row"><span>Discount</span><b>${money(discount)}</b></div>
-    <div class="row"><b>Total</b><b>${money(total)}</b></div>
-    <p style="text-align:center">Thank you for shopping!</p>
-  `;
-
-  $("receipt").classList.remove("hidden");
-
   cart = [];
-  $("billDiscount").value = 0;
   $("billCustomer").value = "";
   $("billPhone").value = "";
+  $("billDiscount").value = "0";
+
+  $("receipt").innerHTML = `
+    <div class="receipt">
+      <h2>VIVI's Mobile Hub</h2>
+      <h3>SALE RECEIPT</h3>
+      <p>Sale ID: ${sale.id}</p>
+      <p>Date: ${safe(sale.date)}</p>
+      <p>Customer: ${safe(sale.customer)}</p>
+      <p>Phone: ${safe(sale.phone)}</p>
+      <hr>
+      ${sale.items.map(item => `
+        <p>${safe(item.name)} × ${item.qty} — ${money(item.price * item.qty)}</p>
+      `).join("")}
+      <hr>
+      <p>Subtotal: ${money(subtotal)}</p>
+      <p>Discount: ${money(discount)}</p>
+      <h3>Total: ${money(total)}</h3>
+      <p>Thank you for shopping!</p>
+    </div>
+    <button class="btn primary" onclick="window.print()">Print Receipt</button>
+  `;
 
   refresh();
   alert("Sale completed successfully!");
 }
 
-// IMEI TRACKING
-
 function addImei() {
   const number = $("imeiNumber").value.trim();
+  const model = $("imeiModel").value.trim();
 
-  if (!number) return alert("Enter IMEI number.");
-
-  if (imeis.some(i => i.number === number)) {
-    return alert("This IMEI already exists.");
+  if (!number || !model) {
+    alert("Enter IMEI number and mobile model.");
+    return;
   }
 
   imeis.push({
     id: Date.now(),
     number,
-    model: $("imeiModel").value.trim(),
+    model,
     customer: $("imeiCustomer").value.trim(),
     phone: $("imeiPhone").value.trim(),
     status: $("imeiStatus").value
   });
 
-  saveAll();
-
   ["imeiNumber","imeiModel","imeiCustomer","imeiPhone"]
     .forEach(id => $(id).value = "");
 
-  renderImei();
-  alert("IMEI record saved.");
+  saveAll();
+  refresh();
 }
 
 function renderImei() {
-  $("imeiRows").innerHTML = imeis.map(i => `
+  $("imeiRows").innerHTML = imeis.map(item => `
     <tr>
-      <td>${safe(i.number)}</td>
-      <td>${safe(i.model)}</td>
-      <td>${safe(i.customer)}</td>
-      <td>${safe(i.phone)}</td>
-      <td>${safe(i.status)}</td>
-      <td>
-        <button class="btn danger" onclick="deleteImei(${i.id})">
-          Delete
-        </button>
-      </td>
+      <td>${safe(item.number)}</td>
+      <td>${safe(item.model)}</td>
+      <td>${safe(item.customer)}</td>
+      <td>${safe(item.phone)}</td>
+      <td>${safe(item.status)}</td>
+      <td><button class="btn small danger" onclick="deleteImei(${item.id})">Delete</button></td>
     </tr>
-  `).join("") || `
-    <tr><td colspan="6" class="empty">No IMEI records.</td></tr>
-  `;
+  `).join("") || `<tr><td colspan="6">No IMEI records.</td></tr>`;
 }
 
 function deleteImei(id) {
   if (!confirm("Delete this IMEI record?")) return;
-
-  imeis = imeis.filter(i => i.id !== id);
+  imeis = imeis.filter(item => item.id !== id);
   saveAll();
   renderImei();
 }
-
-// CUSTOMERS
 
 function addCustomer() {
   const name = $("customerName").value.trim();
   const phone = $("customerPhone").value.trim();
 
   if (!name || !phone) {
-    return alert("Enter customer name and phone.");
+    alert("Enter customer name and phone.");
+    return;
   }
 
-  if (customers.some(c => c.phone === phone)) {
-    return alert("Customer already exists.");
-  }
-
-  customers.push({
-    id: Date.now(),
-    name,
-    phone,
-    purchases: 0
-  });
-
-  saveAll();
-
+  customers.push({ id: Date.now(), name, phone });
   $("customerName").value = "";
   $("customerPhone").value = "";
 
-  renderCustomers();
+  saveAll();
+  refresh();
 }
 
 function renderCustomers() {
-  $("customerRows").innerHTML = customers.map(c => `
+  $("customerRows").innerHTML = customers.map(customer => `
     <tr>
-      <td>${safe(c.name)}</td>
-      <td>${safe(c.phone)}</td>
-      <td>${money(c.purchases)}</td>
-      <td>
-        <button class="btn danger" onclick="deleteCustomer(${c.id})">
-          Delete
-        </button>
-      </td>
+      <td>${safe(customer.name)}</td>
+      <td>${safe(customer.phone)}</td>
+      <td><button class="btn small danger" onclick="deleteCustomer(${customer.id})">Delete</button></td>
     </tr>
-  `).join("") || `
-    <tr><td colspan="4" class="empty">No customers yet.</td></tr>
-  `;
+  `).join("") || `<tr><td colspan="3">No customers added.</td></tr>`;
 }
 
 function deleteCustomer(id) {
   if (!confirm("Delete this customer?")) return;
-
-  customers = customers.filter(c => c.id !== id);
+  customers = customers.filter(customer => customer.id !== id);
   saveAll();
   renderCustomers();
 }
 
-// SALES HISTORY
-
 function renderSales() {
-  $("salesRows").innerHTML = sales.map(s => `
+  $("salesRows").innerHTML = [...sales].reverse().map(sale => `
     <tr>
-      <td>${s.id}</td>
-      <td>${safe(s.date)}</td>
-      <td>${safe(s.customer)}</td>
-      <td>${safe(s.phone)}</td>
-      <td>${s.items.reduce((sum,i) => sum+i.qty,0)}</td>
-      <td>${money(s.total)}</td>
-      <td>
-        <button class="btn secondary" onclick="viewSale(${s.id})">
-          View
-        </button>
-      </td>
+      <td>${sale.id}</td>
+      <td>${safe(sale.customer)}</td>
+      <td>${safe(sale.phone)}</td>
+      <td>${safe(sale.date)}</td>
+      <td>${money(sale.total)}</td>
+      <td><button class="btn small secondary" onclick="viewSale(${sale.id})">View</button></td>
     </tr>
-  `).join("") || `
-    <tr><td colspan="7" class="empty">No sales yet.</td></tr>
-  `;
+  `).join("") || `<tr><td colspan="6">No sales yet.</td></tr>`;
 }
 
 function viewSale(id) {
-  const sale = sales.find(s => s.id === id);
+  const sale = sales.find(item => item.id === id);
   if (!sale) return;
 
   alert(
-    "Bill: " + sale.id +
+    "Sale: " + sale.id +
     "\nCustomer: " + sale.customer +
     "\nPhone: " + sale.phone +
-    "\nTotal: " + money(sale.total)
+    "\nTotal: " + money(sale.total) +
+    "\nDate: " + sale.date
   );
 }
-
-// DASHBOARD
 
 function renderDashboard() {
-  const total = sales.reduce((sum,s) => sum+s.total, 0);
+  const totalSales = sales.reduce((sum, sale) => sum + Number(sale.total || 0), 0);
+  const totalProfit = sales.reduce((sum, sale) => sum + Number(sale.profit || 0), 0);
+  const totalProducts = products.length;
+  const totalStock = products.reduce((sum, product) => sum + Number(product.stock || 0), 0);
 
-  $("dashSales").textContent = money(total);
-  $("dashProducts").textContent = products.length;
-  $("dashStock").textContent = products.reduce(
-    (sum,p) => sum+p.stock, 0
-  );
-  $("dashBills").textContent = sales.length;
-
-  $("dashRecent").innerHTML = sales.slice(0,5).map(s => `
-    <div class="row">
-      <span>${safe(s.customer)}</span>
-      <b>${money(s.total)}</b>
-    </div>
-  `).join("") || "No sales yet.";
-
-  $("dashLow").innerHTML = products.filter(p => p.stock <= 2).map(p => `
-    <div class="row">
-      <span>${safe(p.name)}</span>
-      <b class="low">${p.stock} left</b>
-    </div>
-  `).join("") || "No low stock alerts.";
+  if ($("dashSales")) $("dashSales").textContent = money(totalSales);
+  if ($("dashProfit")) $("dashProfit").textContent = money(totalProfit);
+  if ($("dashProducts")) $("dashProducts").textContent = totalProducts;
+  if ($("dashStock")) $("dashStock").textContent = totalStock;
+  if ($("dashCustomers")) $("dashCustomers").textContent = customers.length;
+  if ($("dashMessages")) $("dashMessages").textContent = messages.length;
 }
-
-// REPORTS
 
 function renderReports() {
-  const revenue = sales.reduce((sum,s) => sum+s.total, 0);
-  const profit = sales.reduce((sum,s) => sum+(s.profit || 0), 0);
-  const items = sales.reduce(
-    (sum,s) => sum+s.items.reduce((a,i) => a+i.qty,0), 0
+  const totalSales = sales.reduce((sum, sale) => sum + Number(sale.total || 0), 0);
+  const totalProfit = sales.reduce((sum, sale) => sum + Number(sale.profit || 0), 0);
+  const units = sales.reduce((sum, sale) =>
+    sum + (sale.items || []).reduce((n, item) => n + Number(item.qty || 0), 0), 0
   );
 
-  $("reportRevenue").textContent = money(revenue);
-  $("reportProfit").textContent = money(profit);
-  $("reportItems").textContent = items;
-  $("reportCount").textContent = sales.length;
+  if ($("reportSales")) $("reportSales").textContent = money(totalSales);
+  if ($("reportProfit")) $("reportProfit").textContent = money(totalProfit);
+  if ($("reportUnits")) $("reportUnits").textContent = units;
 
-  $("reportDetails").innerHTML = sales.map(s => `
-    <div class="row">
-      <span>${safe(s.date)} · ${safe(s.customer)}</span>
-      <b>${money(s.total)}</b>
-    </div>
-  `).join("") || "No sales data available.";
+  if ($("reportSummary")) {
+    $("reportSummary").innerHTML = `
+      <p>Total completed sales: <strong>${sales.length}</strong></p>
+      <p>Total customers: <strong>${customers.length}</strong></p>
+      <p>Total products: <strong>${products.length}</strong></p>
+      <p>Current stock units: <strong>${products.reduce((sum, product) => sum + Number(product.stock || 0), 0)}</strong></p>
+    `;
+  }
 }
-
-// START WEBSITE
 
 refresh();
 showPage("dashboard");
