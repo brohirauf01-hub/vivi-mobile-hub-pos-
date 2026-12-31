@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17153f">
-<title>VIVI's Mobile Hub | Premium POS System</title>
+<meta name="theme-color" content="#f97316">
+<title>VIVI's Mobile Hub | Mobile Store & POS</title>
 
 <style>
 :root {
@@ -338,9 +337,84 @@ th{color:#625c91;font-weight:700;background:#f7f6ff}
   #billing{display:block!important}
   .receipt{display:block!important;border:0}
 }
-</style>
-</head>
 
+
+/* VIVI'S MOBILE HUB — RESPONSIVE STORE REDESIGN */
+:root{--nav:#201b18;--blue:#f97316;--bg:#f7f7f5;--card:#fff;--ink:#24211f;--muted:#77716b;--line:#eee9e4;--green:#16845d;--red:#d94b42;--purple:#f97316;--cyan:#0e7490;--accent:#f97316;--accent-dark:#d95c0b}
+html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+body{background:#f7f7f5;color:var(--ink);font-family:Inter,Arial,sans-serif;max-width:100%;overflow-x:hidden}
+header{background:#fff;color:#201b18;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid #eee9e4;box-shadow:0 3px 18px #30251a08}
+header h1{font-size:clamp(21px,2.5vw,29px);font-weight:850;letter-spacing:-.8px;color:#201b18}
+header small{color:#817970;font-size:12px}
+.demo{background:#fff1e8;color:#c6530a;border:1px solid #ffdcc8}
+.layout{min-height:calc(100vh - 78px)}
+nav{background:#211d1a;padding:18px 12px}
+nav button{color:#e9e2dc;border-radius:10px;font-weight:600}
+nav button.active,nav button:hover{background:#f97316;color:#fff;box-shadow:0 5px 15px #f9731640}
+main{padding:clamp(15px,3vw,36px);max-width:1680px}
+h2{color:#24211f;font-weight:850;letter-spacing:-.7px}
+h3{color:#302923;font-weight:750}
+.card,.panel{background:#fff;border:1px solid #eee9e4;border-radius:17px;padding:clamp(14px,2vw,22px);box-shadow:0 5px 22px #33271b08;margin-bottom:17px}
+.card:hover{box-shadow:0 9px 25px #33271b12;transform:translateY(-1px)}
+.stats{gap:13px}.stat{border:1px solid #eee9e4!important;border-top:3px solid #f97316!important}.stat b{color:#28221d}
+.btn{background:#f97316;color:white;border-radius:10px;font-weight:750}.btn:hover{background:#df650f;filter:none;box-shadow:0 5px 14px #f9731633}
+.btn.secondary{background:#fff1e8;color:#c6530a}.btn.danger{background:#fff0ef;color:#c83d36}
+input,select,textarea{border-color:#e8e1da;border-radius:10px;background:#fff}input:focus,select:focus,textarea:focus{border-color:#f97316;box-shadow:0 0 0 3px #f973161a}
+th{background:#fff7f1;color:#80502f}th,td{border-bottom-color:#f0ebe6}
+.tag{background:#e9f8f0;color:#16764f}
+.total,.price{color:#e96512}
+.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product-card{background:#fff;border:1px solid #eee9e4;border-radius:15px;padding:12px;min-width:0;box-shadow:0 4px 16px #33271b08}
+.product-card img{height:190px;background:#f7f6f3;object-fit:contain}
+.product-card h3{font-size:15px;line-height:1.35;margin:12px 0 6px}
+.product-card p{font-size:12px;color:#827970;line-height:1.5}
+.product-card strong{display:block;color:#e96512;font-size:19px;margin-top:8px}
+.public-head{background:#fff;border-color:#eee9e4}
+.store-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:330px;padding:clamp(24px,5vw,58px);margin:0 0 24px;border-radius:22px;background:linear-gradient(110deg,#fff0e5 0%,#fff8f2 55%,#f9e5d5 100%);border:1px solid #f5dfd0}
+.store-hero-copy{position:relative;z-index:2;max-width:560px}
+.hero-kicker,.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:#dc681b}
+.store-hero h2{font-size:clamp(36px,5vw,62px);line-height:1.02;margin:13px 0;color:#25201c;letter-spacing:-2px}
+.store-hero h2 em{font-style:normal;color:#ed741f}
+.store-hero p{max-width:390px;color:#766b62;line-height:1.7;font-size:14px}
+.shop-now{border:0;border-radius:9px;background:#f97316;color:#fff;font-weight:800;padding:13px 20px;margin-top:10px;cursor:pointer}
+.shop-now span{font-size:18px;margin-left:10px}
+.hero-art{position:relative;width:270px;height:245px;flex:0 0 270px;margin-right:5%}
+.phone{position:absolute;width:112px;height:205px;border:7px solid #302923;border-radius:23px;background:linear-gradient(145deg,#ffb17b,#e96927);box-shadow:0 18px 35px #8b492c35}
+.phone-back{left:35px;top:25px;transform:rotate(-13deg);background:linear-gradient(145deg,#ffd1ad,#f28b4b)}
+.phone-front{right:32px;top:5px;transform:rotate(10deg);background:linear-gradient(145deg,#f7a46f,#df5f20)}
+.phone-front i{position:absolute;top:8px;left:34px;width:31px;height:8px;border-radius:9px;background:#302923}
+.phone-front b{position:absolute;left:12px;top:35px;width:22px;height:22px;border:4px solid #392a21;border-radius:50%;box-shadow:27px 0 0 -4px #f3c39e,27px 0 0 0 #392a21,0 27px 0 -4px #f3c39e,0 27px 0 0 #392a21}
+.phone-front small{position:absolute;bottom:13px;left:26px;width:44px;height:5px;background:#ffffff80;border-radius:9px}
+.hero-orbit{position:absolute;width:230px;height:230px;border:1px dashed #e8a77e;border-radius:50%;left:20px;top:5px;z-index:-1}
+.shop-tools{background:#fff;border:1px solid #eee9e4;border-radius:17px;padding:20px;margin-bottom:16px}
+.shop-tools h3{margin:6px 0 15px;font-size:21px}
+.shop-tools>input{width:100%;margin-top:16px}
+.category-chips{display:flex;gap:8px;flex-wrap:wrap}
+.category-chip{border:1px solid #eee1d7;background:#fff;color:#5f5147;border-radius:30px;padding:9px 15px;font-weight:700;font-size:12px;cursor:pointer}
+.category-chip.active,.category-chip:hover{background:#fff0e6;border-color:#f6b183;color:#d65e12}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}
+.section-heading p{margin:5px 0 0;color:#817970}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0}
+.form-grid>div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form-grid label{font-size:12px;font-weight:700;color:#65584f}
+.form-grid input,.form-grid select{width:100%}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.stat-card{background:#fff;border:1px solid #eee9e4;border-radius:15px;padding:18px}
+.stat-card span{display:block;color:#817970;font-size:12px}
+.stat-card strong{display:block;margin-top:9px;font-size:23px;color:#e96512}
+.cart-row,.total-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f0ebe6}
+.cart-actions{display:flex;align-items:center;gap:9px}
+.grand-total{font-size:18px;font-weight:800}
+.message-card{padding:15px;background:#fff;border:1px solid #eee9e4;border-radius:13px;margin:10px 0}
+.table-wrap{overflow-x:auto;width:100%;border-radius:10px}
+.table-wrap table{min-width:620px}
+.note{color:#827970}
+@media(max-width:1100px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;position:sticky;top:0;z-index:20;padding:9px;background:#211d1a}nav button{flex:0 0 auto;width:auto;min-width:max-content;margin:0;padding:11px 13px}main{padding:16px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{padding:14px 16px;align-items:flex-start}header h1{font-size:21px}header small{font-size:10px}.demo{font-size:9px;padding:7px 9px}.store-hero{min-height:0;padding:25px 20px;border-radius:16px}.store-hero h2{font-size:39px}.store-hero p{font-size:12px;max-width:240px}.hero-art{width:105px;height:155px;flex:0 0 105px;margin:0 -10px 0 0;transform:scale(.62);transform-origin:center right}.phone{width:105px;height:190px}.phone-back{left:-5px;top:10px}.phone-front{right:-15px;top:-5px}.hero-orbit{width:160px;height:160px;left:-20px;top:10px}.shop-tools{padding:15px}.category-chips{gap:6px}.category-chip{padding:8px 11px;font-size:11px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card{padding:9px;border-radius:12px}.product-card img{height:125px}.product-card h3{font-size:13px}.product-card strong{font-size:16px}.product-card p{font-size:11px}.form-grid,.stats-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat b{font-size:19px}.card,.panel{padding:13px;border-radius:13px}.section-heading{align-items:flex-start}h2{font-size:23px}main{padding:12px}.toolbar .btn{flex:1}}
+@media(max-width:360px){.store-hero{padding:20px 14px}.store-hero h2{font-size:33px}.hero-art{margin-right:-22px;transform:scale(.52);transform-origin:center right}.product-card img{height:108px}}
+@media print{header,nav,.no-print,.head .btn,.section-heading{display:none!important}.layout,main{display:block;padding:0;margin:0}.page{display:none!important}#billing{display:block!important}.receipt{display:block!important;border:0}}
+</style></head>
 <body>
 
 <header>
@@ -407,10 +481,33 @@ th{color:#625c91;font-weight:700;background:#f7f6ff}
     </div>
   </div>
 
-  <div class="public-head">
-    <b>Welcome to VIVI's Mobile Hub</b>
-    <p class="muted small">Browse available mobiles and send a message to the shop.</p>
-    <input id="shopSearch" placeholder="Search mobiles..." oninput="renderShop()">
+  <div class="store-hero">
+    <div class="store-hero-copy">
+      <span class="hero-kicker">WELCOME TO VIVI'S MOBILE HUB</span>
+      <h2>Find your next<br><em>smartphone.</em></h2>
+      <p>Explore the latest mobiles, compare prices and contact our shop.</p>
+      <button class="shop-now" onclick="document.getElementById('shopProducts').scrollIntoView({behavior:'smooth'})">Shop Now <span>→</span></button>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="phone phone-back"></div>
+      <div class="phone phone-front"><i></i><b></b><small></small></div>
+      <span class="hero-orbit"></span>
+    </div>
+  </div>
+
+  <div class="shop-tools">
+    <div>
+      <span class="eyebrow">OUR COLLECTION</span>
+      <h3>Shop by category</h3>
+    </div>
+    <div class="category-chips">
+      <button class="category-chip active" onclick="filterShopCategory('')">All Mobiles</button>
+      <button class="category-chip" onclick="filterShopCategory('Apple')">Apple</button>
+      <button class="category-chip" onclick="filterShopCategory('Samsung')">Samsung</button>
+      <button class="category-chip" onclick="filterShopCategory('Google')">Google</button>
+      <button class="category-chip" onclick="filterShopCategory('Vivo')">Vivo</button>
+    </div>
+    <input id="shopSearch" placeholder="Search mobiles, brands or storage..." oninput="renderShop()">
   </div>
 
   <div id="shopProducts" class="product-grid"></div>
@@ -419,10 +516,10 @@ th{color:#625c91;font-weight:700;background:#f7f6ff}
     <h3>Contact the Shop</h3>
     <p class="muted small">Customer can enter their details and message here.</p>
     <div class="form">
-      <input id="msgName" placeholder="Your name">
-      <input id="msgPhone" placeholder="Your mobile number">
+      <input id="messageName" placeholder="Your name">
+      <input id="messagePhone" placeholder="Your mobile number">
     </div>
-    <textarea id="msgText" placeholder="Write your message..."></textarea>
+    <textarea id="messageText" placeholder="Write your message..."></textarea>
     <div class="toolbar">
       <button class="btn" onclick="sendMessage()">Send Message</button>
     </div>
@@ -431,6 +528,7 @@ th{color:#625c91;font-weight:700;background:#f7f6ff}
     </p>
   </div>
 </section>
+
 <section id="billing" class="page">
   <div class="section-heading">
     <div>
@@ -528,7 +626,6 @@ th{color:#625c91;font-weight:700;background:#f7f6ff}
     </div>
   </div>
 </section>
-
 <section id="imei" class="page">
   <div class="section-heading">
     <div>
@@ -608,7 +705,9 @@ th{color:#625c91;font-weight:700;background:#f7f6ff}
       </table>
     </div>
   </div>
-</section><section id="messages" class="page">
+</section>
+
+<section id="messages" class="page">
   <div class="section-heading">
     <div>
       <h2>Customer Messages</h2>
@@ -665,7 +764,6 @@ th{color:#625c91;font-weight:700;background:#f7f6ff}
     <div id="reportSummary"></div>
   </div>
 </section>
-
 <script>
 const $ = id => document.getElementById(id);
 
@@ -893,7 +991,9 @@ function deleteMessage(id) {
   messages = messages.filter(message => message.id !== id);
   saveAll();
   renderMessages();
-}function renderBillProducts() {
+}
+
+function renderBillProducts() {
   const query = ($("billSearch")?.value || "").toLowerCase();
 
   const filtered = products.filter(product =>
